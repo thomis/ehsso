@@ -239,18 +239,78 @@ RSpec.describe Ehsso::Person do
   end
 
   context "roles" do
-    it "validates roles" do
-      person = described_class.new(roles: ["GUEST", "USER"])
-      expect(person.guest?).to eq(true)
-      expect(person.user?).to eq(true)
-      expect(person.operator?).to eq(false)
-    end
+    describe "#method_missing" do
+      subject(:person) { described_class.new(roles: ["GUEST", "USER"]) }
 
-    it "fails with invalid method" do
-      person = described_class.new(roles: ["GUEST", "USER"])
-      expect {
-        person.unknown
-      }.to raise_error(RuntimeError, "Method [unknown] not defined or allowed")
+      it "validates roles correctly" do
+        expect(person.guest?).to eq(true)
+        expect(person.user?).to eq(true)
+        expect(person.operator?).to eq(false)
+      end
+
+      context "when calling invalid method" do
+        it "raises NoMethodError" do
+          expect { person.unknown }.to raise_error(NoMethodError, /unknown/)
+        end
+      end
+
+      context "when calling valid predicate with arguments" do
+        it "raises NoMethodError with positional arguments" do
+          expect { person.guest?("arg1", "arg2") }.to raise_error(NoMethodError)
+        end
+
+        it "raises NoMethodError with array argument" do
+          expect { person.guest?([1, 2, 3]) }.to raise_error(NoMethodError)
+        end
+
+        it "raises NoMethodError with keyword arguments" do
+          expect { person.guest?(key: "value", another: "data") }.to raise_error(NoMethodError)
+        end
+
+        it "raises NoMethodError with block" do
+          expect { person.guest? { "some logic" } }.to raise_error(NoMethodError)
+        end
+
+        it "raises NoMethodError with do-end block" do
+          expect {
+            person.guest? do
+              "block content"
+            end
+          }.to raise_error(NoMethodError)
+        end
+
+        it "raises NoMethodError with all types of arguments combined" do
+          expect { person.guest?("arg", [1, 2, 3], key: "value") }.to raise_error(NoMethodError)
+        end
+      end
+
+      context "when calling invalid method with arguments" do
+        it "raises NoMethodError with positional arguments" do
+          expect { person.unknown("arg1", "arg2") }.to raise_error(NoMethodError)
+        end
+
+        it "raises NoMethodError with keyword arguments" do
+          expect { person.unknown(key: "value") }.to raise_error(NoMethodError)
+        end
+
+        it "raises NoMethodError with block" do
+          expect { person.unknown { "block" } }.to raise_error(NoMethodError)
+        end
+      end
+
+      context "when calling standard Ruby methods" do
+        it "does not intercept to_s" do
+          expect(person.to_s).to be_a(String)
+        end
+
+        it "does not intercept class" do
+          expect(person.class).to eq(Ehsso::Person)
+        end
+
+        it "does not intercept nil?" do
+          expect(person.nil?).to eq(false)
+        end
+      end
     end
   end
 

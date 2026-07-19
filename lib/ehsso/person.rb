@@ -29,9 +29,11 @@ module Ehsso
     end
 
     # you can use methods like guest?, user?, operator?, administrator? etc.
-    def method_missing(method)
+    def method_missing(method, *args, &block)
+      return super unless method.end_with?("?") && args.empty? && block.nil?
       raise "Method [#{method}] not defined or allowed" unless method.end_with?("?")
-      @roles.include?(method[0..-2].upcase)
+
+      @roles.include?(method[0..-2].upcase) || false
     end
 
     def respond_to_missing?(method, include_private = false) = method.end_with?("?")
