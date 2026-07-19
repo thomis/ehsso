@@ -1,5 +1,13 @@
 # Changelog of ehsso
 
+## 0.9.0 / 2026-07-20
+
+* Solve bugs in method_missing method
+* Remove unnecessary attr_accessor
+* Use Array to simplify check in initialize method
+* Refactor full_name method
+* Update partially unit tests
+
 ## 0.8.0 / 2026-06-10
 
 * Strip whitespace from HTTP_NIBR* header values (reference, first name, last name, email)
