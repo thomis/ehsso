@@ -160,14 +160,14 @@ RSpec.describe Ehsso::Person do
       person = Ehsso::Person.new(reference: "federro1")
       person.fetch
       expect(person.valid?).to eq(false)
-      expect(person.last_error_message).to eq("http://localhost:9999/people: [0] Couldn't connect to server")
+      expect(person.last_error_message).to match(%r{\Ahttp://localhost:9999/people: \[0\] Could(n't| not) connect to server\z})
     end
 
     it "fails with fetch_or_create to invalid endpoint" do
       person = Ehsso::Person.new(reference: "federro1")
       person.fetch_or_create
       expect(person.valid?).to eq(false)
-      expect(person.last_error_message).to eq("http://localhost:9999/people: [0] Couldn't connect to server")
+      expect(person.last_error_message).to match(%r{\Ahttp://localhost:9999/people: \[0\] Could(n't| not) connect to server\z})
     end
 
     it "handles a valid service call" do
