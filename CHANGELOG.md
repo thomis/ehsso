@@ -1,5 +1,10 @@
 # Changelog of ehsso
 
+## 0.8.1 / 2026-12-27
+
+* Add ci support for ruby 4.0 and 4.1, and drop ci support for 3.2
+* Upgrade gem dependencies
+
 ## 0.8.0 / 2026-06-10
 
 * Strip whitespace from HTTP_NIBR* header values (reference, first name, last name, email)

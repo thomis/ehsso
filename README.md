@@ -19,6 +19,7 @@ This gem handles the authorization aspect of SSO - determining what an already a
 
 Currently supported and tested ruby versions are:
 
+- 4.1 (EOL 31 Mar 2030)
 - 4.0 (EOL 31 Mar 2029)
 - 3.4 (EOL 31 Mar 2028)
 - 3.3 (EOL 31 Mar 2027)
