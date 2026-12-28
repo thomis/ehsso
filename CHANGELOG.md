@@ -1,5 +1,9 @@
 # Changelog of ehsso
 
+## 0.8.2 / 2026-12-28
+
+* Fall back to empty roles when the service returns a null or non-array roles value
+
 ## 0.8.1 / 2026-12-27
 
 * Add ci support for ruby 4.0 and 4.1, and drop ci support for 3.2

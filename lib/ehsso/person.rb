@@ -128,7 +128,7 @@ module Ehsso
           modul = item["modules"][0]
           @module_key = modul["reference"]
           @module_name = modul["name"]
-          @roles = modul["roles"]
+          @roles = modul["roles"].is_a?(Array) ? modul["roles"] : []
           @last_error_message = nil
         rescue
           @last_error_message = "Unable to parse service response data"

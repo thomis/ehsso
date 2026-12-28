@@ -232,6 +232,27 @@ RSpec.describe Ehsso::Person do
         person.unknown
       }.to raise_error(RuntimeError, "Method [unknown] not defined or allowed")
     end
+
+    it "normalizes a null roles value returned by the service" do
+      person = Ehsso::Person.new(reference: "federro1")
+      response = double(
+        code: 200,
+        body: JSON.generate(
+          "response" => [
+            {
+              "reference" => "federro1",
+              "modules" => [{"reference" => "my_module", "roles" => nil}]
+            }
+          ]
+        )
+      )
+
+      person.send(:handle_response, response)
+
+      expect(person.valid?).to eq(true)
+      expect(person.roles).to eq([])
+      expect(person.guest?).to eq(false)
+    end
   end
 
   context "dump/load" do
